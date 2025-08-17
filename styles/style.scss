@@ -1,0 +1,171 @@
+$Orange-500: hsl(25, 97%, 53%);
+$White: hsl(0, 100%, 100%);
+$Grey-500: hsl(217, 12%, 63%);
+$Grey-900: hsl(213, 20%, 18%);
+$Grey-950: hsl(216, 12%, 8%);
+$font-Overpass: "Overpass", sans-serif;
+
+@mixin content-direction($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+}
+
+@mixin content-align($justify: center, $align: center) {
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == desktop {
+    @media (min-width: 48rem) { @content }
+  }
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: $font-Overpass;
+  @include content-direction(column);
+  @include content-align();
+  background-color: $Grey-950;
+}
+
+.rating {
+  width: 100%;
+  @include content-direction(column);
+  @include content-align();
+  
+  &__card {
+    width: 100%;
+    max-width: 320px;
+    padding: 1.2rem;
+    @include content-direction(column);
+    border-radius: 12px;
+    gap: 1rem;
+    background-image: linear-gradient(180deg, #232a34 0%, #181e27 100%);
+
+    @include respond-to(desktop) {
+    }
+  }
+
+  &__icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: none;
+    background-color: $Grey-900;
+    @include content-direction();
+    @include content-align();
+  }
+
+  &__title {
+    color: $White;
+  }
+
+  &__description {
+    color: $Grey-500;
+    font-size: 0.8rem;
+  }
+
+  &__form {
+    width: 100%;
+    @include content-direction(column);
+    @include content-align();
+    gap: 1rem;
+  }
+
+  &__options {
+    width: 100%;
+    @include content-direction();
+    @include content-align(space-between, center);
+  }
+
+  &__input {
+    display: none;
+
+    &:checked ~ .rating__number{
+      color: $Grey-950;
+      background-color: $White;
+    }
+  }
+
+  &__number {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: none;
+    background-color: $Grey-900;
+    color: $Grey-500;
+    font-weight: 600;
+    font-size: 0.8rem;
+    @include content-direction();
+    @include content-align();
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    
+    &:hover {
+      color: $Grey-950;
+      background-color: $Orange-500;
+    }
+  }
+  
+  &__submit {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4rem;
+    border: none;
+    background-color: $Orange-500;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+
+    &:hover {
+      background-color: $White;
+    }
+  }
+}
+
+.thankyou {
+  @extend .rating__card;
+  @include content-align();
+
+  &__illustration {
+    margin-top: 1.2rem;
+  }
+
+  &__selected {
+    padding: 0.6rem 0.8rem;
+    color: $Orange-500;
+    background-color: $Grey-900;
+    border-radius: 4rem;
+  }
+
+  &__title {
+    margin-top: 1rem;
+    color: $White;
+  }
+
+  &__description {
+    margin-bottom: 1.2rem;
+    color: $Grey-500;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
